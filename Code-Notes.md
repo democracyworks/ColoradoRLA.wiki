@@ -2,7 +2,7 @@
 Dashboards are used to store the state of the application. There are three
 types of dashboards, state, county and audit board. The dashboards are stored in the database.
 
-Active State Machines(ASM) are used during the dashboards' transitions through
+Abstract State Machines(ASM) are used during the dashboards' transitions through
 the application workflow. There is one ASM for the State, and two for each
 county; "County" and "AuditBoard". They are retrieved from the db upon each request.
 
