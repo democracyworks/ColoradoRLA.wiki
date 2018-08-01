@@ -5,12 +5,10 @@
 
  That ballot_manifest_info is then used to find which cast_vote_record we are going to audit by joining on county_id, scanner_id, batch_id, record_id(aka cvrNumber). If a cast_vote_record is not found with these attributes a Discrepency (will need to) be created.
 
- The location information is rendered along with the CVR attributes:
+When requesting ballot information for each round these are the columns and attributes that are rendered in the response:
+ 
+      cast_vote_record: cvr_number, ballot_type, id, audit_flag
 
-      cvrNumber, ballotType, id, auditFlag
-
- These fields come from the ballot_manifest_info:
-
-      scannerId,batchId,position(computed),imprintedId(computed),storageLocation.
+      ballot_manifest_info:  scanner_id, batch_id, storage_location, position(computed), imprintedId(computed)
 
 As the audit takes place AuditedCVRs are created that are linked to a CVR. They are in the "cast_vote_record" table with "record_type = 'AUDITOR_ENTERED'"
